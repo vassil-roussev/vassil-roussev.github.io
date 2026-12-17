@@ -1,0 +1,71 @@
+/* Colors: LSU brand guide (lsu.edu/communications/files/brand-guide.pdf) — Purple #461D7C, Corporate Purple #3C1053,
+   Corporate Gold #D29F13, Gold #FDD023, Light Purple #A39AAC; tints derived. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f1eff4,#15121a);--card:light-dark(#fff,#1e1a24);--ink:light-dark(#1d1a22,#e9e6ee);
+--mute:light-dark(#6c6775,#a39aac);--rule:light-dark(#e6e2ec,#2f2938);--link:light-dark(#461d7c,#c4b3e0);--accent:light-dark(#461d7c,#c4b3e0);
+--gold:light-dark(#d29f13,#fdd023);--head:light-dark(#3c1053,#ece6f5);--chip:light-dark(#f6f3fa,#26202e);--purple:light-dark(#461d7c,#a39aac)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 "Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:clamp(16px,4vw,48px) max(16px,4vw)}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+
+/* card and header */
+main{position:relative;max-width:1000px;margin:0 auto;background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgb(0 0 0/.06),0 8px 28px rgb(0 0 0/.07);padding:clamp(22px,4vw,44px)}
+.logo{position:absolute;top:clamp(22px,4vw,44px);right:clamp(22px,4vw,44px);width:88px;height:auto;border-radius:6px}
+header{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(18px,3vw,30px);row-gap:14px;align-items:center;padding-bottom:14px;border-bottom:2px solid var(--purple)}
+.photo{width:132px;height:132px;border-radius:12px;object-fit:cover;display:block;background:light-dark(#e3dfe9,#2f2938);box-shadow:0 2px 8px rgb(0 0 0/.12)}
+h1{font:800 clamp(30px,4.6vw,42px)/1.05 Archivo,"Arial Black",sans-serif;font-stretch:90%;margin:0 0 10px;letter-spacing:-.01em;color:var(--head)}
+.titles{margin:0;font-size:15px;line-height:1.5}
+.titles b{font-weight:500}
+header h1,header .titles{margin-right:104px}
+.instrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:18px;line-height:1.2;margin-top:2px}
+.inst{color:var(--link);font-variant:small-caps;letter-spacing:.02em}
+.icons{display:flex;gap:8px;margin-top:-18px}
+.icons a{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:8px;color:var(--link)}
+.icons a:hover{border-color:var(--gold);background:var(--chip)}
+.icons .cv{font:800 13px/1 Archivo,sans-serif;font-stretch:90%;letter-spacing:.02em}
+.icons svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.toc{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 8px;font-size:14px}
+.toc a{padding:4px 11px;border:1px solid var(--rule);border-radius:999px;background:var(--chip)}
+.toc a:hover{text-decoration:none;border-color:var(--gold)}
+
+/* sections */
+dl{margin:0}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);column-gap:10px;border-bottom:1px solid var(--rule)}
+.row:last-child{border:0}
+dt{color:var(--mute);font-size:13.5px;text-align:right;padding:15px 0}
+dd{margin:0;padding:13px 0}
+.sum{margin:0 0 8px}
+.big{font:800 18px/1 Archivo,sans-serif;font-stretch:90%;color:var(--accent)}
+.it{list-style:none;margin:0;padding:0}
+.it li{display:grid;grid-template-columns:calc(5.6em - 20px) minmax(0,1fr);gap:12px;padding:2px 0}
+.yr{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+
+/* [+]/[−] toggle, no JavaScript. A section is open when its box is checked XOR it is the jump target (#id),
+   so a section link opens its section and the toggle still closes it. */
+.tg{cursor:pointer;color:var(--link);font-weight:500;white-space:nowrap;margin-left:2px;display:inline-block;padding:2px 0}
+.tg input{position:absolute;opacity:0;width:1px;height:1px}
+.tg span::after{content:"[+]"}
+.tg:hover{text-decoration:underline;text-underline-offset:3px}
+.tg:has(input:focus-visible){outline:2px solid var(--link);outline-offset:2px;border-radius:3px}
+.more{display:none}
+.row:has(.tg input:checked):not(:target) .more,
+.row:target:not(:has(.tg input:checked)) .more{display:block}
+.row:has(.tg input:checked):not(:target) .tg span::after,
+.row:target:not(:has(.tg input:checked)) .tg span::after{content:"[−]"}
+
+footer{max-width:1000px;margin:14px auto 0;text-align:center;color:var(--mute);font-size:13px}
+
+@media(max-width:560px){
+ header{grid-template-columns:minmax(0,1fr)}
+ .photo{width:104px;height:104px}
+ .logo{width:68px}
+ header h1,header .titles{margin-right:0}
+ .row{grid-template-columns:minmax(0,1fr)}
+ dt{text-align:left;padding:14px 0 0;font-weight:500}
+ dd{padding-top:2px}
+}
